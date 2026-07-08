@@ -8,7 +8,7 @@
     [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usb_storage" "sd_mod" ];
-  boot.kernelModules = [ "kvm-intel" "iwlwifi" "btqca" "btusb" "hci_qca" "hci_uart" ];
+  boot.kernelModules = [ "kvm-intel" "iwlwifi" "btqca" "btusb" "hci_uart" ];
   boot.initrd.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 

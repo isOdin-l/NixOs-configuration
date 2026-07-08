@@ -90,17 +90,12 @@
   };
   services.blueman.enable = true;
 
-  environment.variables = {
-    XCURSOR_THEME = "Catppuccin-Mocha-Dark-Cursors";
-    XCURSOR_SIZE = "24";
-  };
   # NETWORK
-  networking.firewall.enable = false;
-  networking.useDHCP = false;
-  networking.networkmanager.enable = true;
-
-  # VPN SERVICE
-  services.zerotierone.enable = true;
+  networking = {
+    firewall.enable = false;
+    useDHCP = false;
+    networkmanager.enable = true;
+  };
 
   system.stateVersion = "25.05";
 }

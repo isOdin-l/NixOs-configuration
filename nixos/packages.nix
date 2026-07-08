@@ -9,8 +9,6 @@ in
 {
   environment.systemPackages = with pkgs; [
     wget
-    blueman
-    bluez
     git
     git-lfs
     vscode
@@ -27,10 +25,10 @@ in
     libsecret
     seahorse
     nemo
-    grim
-    slurp
-    swaybg
-    sway-contrib.grimshot
+    # grim
+    # slurp
+    # swaybg
+    # sway-contrib.grimshot
     libreoffice
     wlogout
     #(pkgs.callPackage ../packages/yandex-music {})
@@ -44,19 +42,16 @@ in
     hyprpaper
     starship
     hyprshot
-    # google-chrome
+    gcc
+    zapret2
   ] ++[
-    unstable.gcc
     unstable.protobuf
     unstable.protoc-gen-go
     unstable.protoc-gen-go-grpc
-    unstable.k6
-    unstable.gnumake
     unstable.sqlc
     unstable.goose
-    unstable.go-swag
     unstable.golangci-lint
-    unstable.telegram-desktop
+    # unstable.telegram-desktop
     unstable.go_1_26
     unstable.opencode
     unstable.microsoft-edge

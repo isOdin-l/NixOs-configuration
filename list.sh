@@ -1,1 +1,0 @@
-nixos-rebuild list-generations

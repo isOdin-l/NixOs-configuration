@@ -16,7 +16,7 @@ Type=Application
 Version=1.4
 X-KDE-SubstituteUID=false
 X-KDE-Username=
-NoDisplay=true
+NoDisplay=false
 
 [Desktop Action new-empty-window]
 Exec=code --new-window %F

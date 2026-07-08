@@ -9,8 +9,8 @@ echo -e "[Nix garbage]\n"
 sudo nix-collect-garbage -d
 
 # Clean Nix store
-# echo "Optimizing Nix store..."
-# sudo nix-store --optimise
+echo "Optimizing Nix store..."
+sudo nix-store --optimise
 
 # Clean system logs (keep last 3 days)
 echo -e "[System logs]\n"
@@ -35,10 +35,6 @@ fi
 # Clean temporary files
 echo -e "[Tmp files]\n"
 sudo rm -rf /tmp/*
-
-# Clean thumbnail cache
-echo -e "[Thumbnail cache]\n"
-rm -rf ~/.cache/thumbnails/*
 
 # Clean Trash
 echo -e "[Trash]\n"
