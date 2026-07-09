@@ -3,12 +3,14 @@
 {
   imports =
     [
+      ./modules/hyprland.nix
+      #./modules/sway.nix
+      ./modules/fonts.nix
+      ./modules/packages.nix
+      ./modules/boot.nix
+      ./modules/zapret.nix
+
       ./hardware-configuration.nix
-      ./boot.nix
-      ./hyprland.nix
-      #./sway.nix
-      ./fonts.nix
-      ./packages.nix
     ];
 
   nixpkgs.config.allowUnfree = true;
@@ -92,7 +94,8 @@
 
   # NETWORK
   networking = {
-    firewall.enable = false;
+    firewall.enable = true;
+    # nftables.enable = true;
     useDHCP = false;
     networkmanager.enable = true;
   };

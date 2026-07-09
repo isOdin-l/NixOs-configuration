@@ -43,7 +43,6 @@ in
     starship
     hyprshot
     gcc
-    zapret2
   ] ++[
     unstable.protobuf
     unstable.protoc-gen-go
