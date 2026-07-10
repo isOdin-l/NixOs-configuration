@@ -10,7 +10,8 @@
       la  = "eza -lah --sort=name --group-directories-first";
       tree = "eza --tree --icons=auto";
       rebuild = "sudo nixos-rebuild switch --flake ~/MyDotfiles#isodin";
-      list-gens = "sudo nixos-rebuild list-generations";
+      list = "sudo nixos-rebuild list-generations";
+      sys-clean = "zsh /home/isodin/MyDotfiles/scripts/clean.sh";
     };
   };
 }

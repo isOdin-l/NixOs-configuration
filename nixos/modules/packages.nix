@@ -45,6 +45,8 @@ in
     gcc
     starship
     eza
+    brightnessctl
+    dotnet-sdk_10
   ] ++[
     unstable.protobuf
     unstable.protoc-gen-go
