@@ -40,9 +40,11 @@ in
     postman
     htop
     hyprpaper
-    starship
     hyprshot
+    tree
     gcc
+    starship
+    eza
   ] ++[
     unstable.protobuf
     unstable.protoc-gen-go

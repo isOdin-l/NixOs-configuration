@@ -16,6 +16,7 @@
       "--dpi-desync-fake-tls=0x00000000"
     ];
     whitelist = [
+      # Youtube
       "googleusercontent.com"
       "accounts.google.com"
       "googleadservices.com"

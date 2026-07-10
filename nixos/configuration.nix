@@ -9,6 +9,7 @@
       ./modules/packages.nix
       ./modules/boot.nix
       ./modules/zapret.nix
+      ./modules/zsh.nix
 
       ./hardware-configuration.nix
     ];
@@ -66,16 +67,11 @@
     jack.enable = true;
   };
 
-  programs.zsh.enable = true;
-
   # USER ACCOUNT
   users.users.isodin = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "audio" "video" "plugdev" "input" "docker" ];
     hashedPassword = "$6$CmZnTbDq5n2soVZN$.9YqV3Vj9QfQVOPqHmeyog5ZZmYKVO5P/1Z1lslo8tslK2vaN8MeBX7EJyIPVrBNLDd17gzBwc5.WFNi1jRig1";
-    packages = with pkgs; [
-      tree
-    ];
     shell = pkgs.zsh;
   };
 

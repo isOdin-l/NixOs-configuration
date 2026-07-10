@@ -1,1 +1,0 @@
-sudo nixos-rebuild switch --flake ~/MyDotfiles#isodin

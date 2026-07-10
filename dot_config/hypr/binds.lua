@@ -6,17 +6,17 @@
 
 -- Example binds, see https://wiki.hyprland.org/Configuring/Binds/ for more
 
-hl.bind(mainMod .. " + " .. "Q", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + " .. "Q", hl.dsp.exec_cmd(TERMINAL))
 hl.bind(mainMod .. " + " .. "C", hl.dsp.window.close())
 hl.bind(mainMod .. " + " .. "M", hl.dsp.exit())
-hl.bind(mainMod .. " + " .. "E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + " .. "E", hl.dsp.exec_cmd(FILE_MANAGER))
 hl.bind(mainMod .. " + " .. "V", hl.dsp.window.float())
-hl.bind(mainMod .. " + " .. "S", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + " .. "S", hl.dsp.exec_cmd(MENU))
 hl.bind(mainMod .. " + " .. "P", hl.dsp.window.pseudo()) -- dwindle
 hl.bind(mainMod .. " + " .. "J", hl.dsp.layout("togglesplit")) -- dwindle
 --bind = $mainMod SHIFT, Page_Down, exec, hyprshot -m window --freeze --clipboard-only
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "S", hl.dsp.exec_cmd(screenshot))
-hl.bind(mainMod .. " + " .. "Escape", hl.dsp.exec_cmd(logout))
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "S", hl.dsp.exec_cmd(SCREENSHOT))
+hl.bind(mainMod .. " + " .. "Escape", hl.dsp.exec_cmd(LOGOUT))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + " .. "left", hl.dsp.focus({ direction = "left" }))
@@ -61,8 +61,8 @@ hl.bind(mainMod .. " + " .. "mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + " .. "mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), { locked = true })
