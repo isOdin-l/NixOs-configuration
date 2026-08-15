@@ -3,14 +3,19 @@
 {
   imports =
     [
-      ./modules/hyprland.nix
-      #./modules/sway.nix
-      ./modules/fonts.nix
-      ./modules/packages.nix
-      ./modules/boot.nix
-      ./modules/zapret.nix
-      ./modules/zsh.nix
+      ./modules/core/boot.nix
+      ./modules/core/fonts.nix
+      ./modules/core/zsh.nix
 
+      ./modules/compositors/hyprland.nix
+      #./modules/compositors/sway.nix
+
+      ./modules/apps/dunst.nix
+
+      ./modules/systemd/tg-ws-proxy.nix
+      ./modules/systemd/zapret.nix
+
+      ./modules/packages.nix
       ./hardware-configuration.nix
     ];
 
@@ -20,7 +25,12 @@
 
   # BROWSER
   environment.variables = {
-     BROWSER = "edge";
+    NIXOS_OZONE_WL = "1";
+	  QT_QPA_PLATFORM = "wayland;xcb";
+		GDK_BACKEND = "wayland,x11";
+    SDL_VIDEODRIVER = "wayland";
+    CLUTTER_BACKEND = "wayland";
+    BROWSER = "edge";
   };
 
   # TIME ZONE

@@ -29,12 +29,12 @@
   },
   "cpu": {
     "format": "  {usage}%",
-    "on-click": "tilix -e btop",
+    "on-click": "kitty btop",
     "interval": 1
   },
   "memory": {
     "format": "  {}%",
-    "on-click": "tilix -e btop",
+    "on-click": "kitty btop",
     "interval": 1
   },
   "tray": {
@@ -53,7 +53,7 @@
   },
   "pulseaudio": {
     "tooltip": true,
-    "on-click": "easyeffects",
+    "on-click": "pavucontrol",
     "format": "{icon} {volume}%",
     "format-muted": "󰖁",
     "format-bluetooth": "{icon}  <b>{volume}%</b>",

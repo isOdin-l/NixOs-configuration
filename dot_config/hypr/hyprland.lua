@@ -12,22 +12,12 @@ hl.monitor({
 
 hl.monitor({
     output   = "HDMI-A-1",
-    mode     = "1366x768@59.96400",
-    position = "0x0",
+    mode     = "preferred",
+    position = "auto-right",
     scale    = 1,
 })
 
 --##################
---## PERMISSIONS ###
---##################
--- ecosystem {
---   enforce_permissions = 1
--- }
--- permission = /usr/(bin|local/bin)/grim, screencopy, allow
--- permission = /usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland, screencopy, allow
--- permission = /usr/(bin|local/bin)/hyprpm, plugin, allow
-
---####################
 --## LOOK AND FEEL ###
 --####################
 
@@ -37,7 +27,7 @@ hl.config({
         gaps_out = 8,
         border_size = 1,
         resize_on_border = false, -- Set to true enable resizing windows by clicking and dragging on borders and gaps
-        allow_tearing = false, -- Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
+        allow_tearing = false,    -- Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
         layout = "dwindle",
         col = {
             active_border = "rgba(ffffff66)",
@@ -94,15 +84,15 @@ hl.config({
 -- ##################
 -- ### ANIMATIONS ###
 -- ##################
-hl.config({animations = { enabled = true }})
+hl.config({ animations = { enabled = true } })
 
-hl.curve("smooth", {type = "bezier", points = { {0.23, 1}, {0.32, 1} }})
-hl.curve("fast", {type = "bezier", points = { {0.15, 0}, {0.1, 1} }})
-hl.curve("linear", {type = "bezier", points = { {0.0, 0}, {1, 1} }})
+hl.curve("smooth", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
+hl.curve("fast",   { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
+hl.curve("linear", { type = "bezier", points = { { 0.0, 0 }, { 1, 1 } } })
 
-hl.animation({ leaf = "windows", enabled = 1, speed = 3, bezier = "smooth"})
+hl.animation({ leaf = "windows", enabled = 1, speed = 3, bezier = "smooth" })
 hl.animation({ leaf = "windowsIn", enabled = 1, speed = 3, bezier = "smooth", style = "popin 85%" })
-hl.animation({ leaf = "windowsOut", enabled = 1, speed = 1.5, bezier = "fast"})
+hl.animation({ leaf = "windowsOut", enabled = 1, speed = 1.5, bezier = "fast" })
 hl.animation({ leaf = "fade", enabled = 1, speed = 2, bezier = "fast" })
 hl.animation({ leaf = "fadeIn", enabled = 1, speed = 1.5, bezier = "linear" })
 hl.animation({ leaf = "fadeOut", enabled = 1, speed = 1.2, bezier = "linear" })
@@ -116,30 +106,12 @@ hl.animation({ leaf = "border", enabled = 1, speed = 4, bezier = "smooth" })
 
 
 
--- Ref https://wiki.hyprland.org/Configuring/Workspace-Rules/
--- "Smart gaps" / "No gaps when only"
-
--- uncomment all if you wish to use that.
--- workspace = w[tv1], gapsout:0, gapsin:0
--- workspace = f[1], gapsout:0, gapsin:0
--- windowrule = bordersize 0, floating:0, onworkspace:w[tv1]
--- windowrule = rounding 0, floating:0, onworkspace:w[tv1]
--- windowrule = bordersize 0, floating:0, onworkspace:f[1]
--- windowrule = rounding 0, floating:0, onworkspace:f[1]
-
-hl.device({
-    name = "epic-mouse-v1",
-    sensitivity = -0.5,
-})
-
 --#############################
 --## WINDOWS AND WORKSPACES ###
 --#############################
--- Fix some dragging issues with XWayland
 
-
--- local windowrules = require(windowrules)
-local vars = require("vars")
-local binds = require("binds")
-local env = require("env")
-local autostart = require("autostart")
+require("vars")
+require("env")
+require("binds")
+require("windowrules")
+require("autostart")

@@ -1,4 +1,4 @@
-{ config, pkgs, nixpkgs-unstable, ... }:
+{ config, pkgs, nixpkgs-unstable, tg-ws-proxy, omniroute, ... }:
 
 let
   unstable = import nixpkgs-unstable {
@@ -11,20 +11,26 @@ in
     wget
     git
     git-lfs
-    vscode
+    # vscode
     python313
     obsidian
     waybar
-    dunst
     libnotify
-    kitty
-    rofi
+    # kitty
+    ghostty
+    btop
+    htop
+    playerctl
+    cliphist
+    wl-clipboard
+    # rofi
     networkmanagerapplet
     catppuccin-cursors.mochaDark
     gnome-keyring
     libsecret
     seahorse
-    nemo
+    # nemo
+    pkgs.kdePackages.dolphin
     # grim
     # slurp
     # swaybg
@@ -32,13 +38,13 @@ in
     libreoffice
     wlogout
     #(pkgs.callPackage ../packages/yandex-music {})
+    yandex-music
     vlc
     trash-cli
     zip
     unzip
     ncdu
     postman
-    htop
     hyprpaper
     hyprshot
     tree
@@ -47,6 +53,15 @@ in
     eza
     brightnessctl
     dotnet-sdk_10
+    tg-ws-proxy.packages.${pkgs.system}.default
+    obs-studio
+    gnumake
+    pavucontrol
+    bun
+    nodejs
+    imv
+    openssl
+    vicinae
   ] ++[
     unstable.protobuf
     unstable.protoc-gen-go
@@ -54,7 +69,7 @@ in
     unstable.sqlc
     unstable.goose
     unstable.golangci-lint
-    # unstable.telegram-desktop
+    unstable.telegram-desktop
     unstable.go_1_26
     unstable.opencode
     unstable.microsoft-edge

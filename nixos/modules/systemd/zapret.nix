@@ -36,6 +36,11 @@
       "yt.be"
       "ytimg.com"
       "ggpht.com"
+
+      "linkedin.com"
+      "lnkd.in"
+      "licdn.com"
+
     ];
   };
 }

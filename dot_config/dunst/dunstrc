@@ -1,0 +1,72 @@
+[global]
+    monitor = 0
+    follow = mouse
+    width = 400
+    height = (0, 300)
+    origin = top-right
+    offset = (12, 12)
+    scale = 0
+
+    corner_radius = 10
+    frame_width = 2
+    frame_color = "#b4befe40"
+
+    padding = 16
+    horizontal_padding = 18
+    text_icon_padding = 0
+    gap_size = 6
+    separator_height = 2
+    separator_color = frame
+
+    progress_bar = true
+    progress_bar_height = 12
+    progress_bar_min_width = 150
+    progress_bar_max_width = 300
+    progress_bar_corner_radius = 6
+
+    icon_corner_radius = 12
+    min_icon_size = 0
+    max_icon_size = 48
+    icon_position = left
+
+    font = JetBrainsMono Nerd Font 11
+    line_height = 0
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    ellipsize = middle
+    ignore_newline = no
+
+    sort = yes
+    idle_threshold = 120
+    show_age_threshold = 60
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = yes
+    sticky_history = yes
+    history_length = 20
+
+    title = Dunst
+    class = Dunst
+
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+[urgency_low]
+    background = "#1e1e2e66"
+    foreground = "#a6adc8"
+    frame_color = "#6c708640"
+    timeout = 8
+
+[urgency_normal]
+    background = "#1e1e2e99"
+    foreground = "#cdd6f4"
+    timeout = 10
+
+[urgency_critical]
+    background = "#1e1e2ecc"
+    foreground = "#f38ba8"
+    frame_color = "#f38ba8aa"
+    timeout = 0
