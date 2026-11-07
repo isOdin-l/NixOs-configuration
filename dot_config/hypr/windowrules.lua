@@ -1,5 +1,11 @@
 ---@module 'hl'
 
+hl.window_rule({
+    name = "windowrule-1",
+    suppress_event = "maximize",
+    match = { class = ".*" },
+})
+
 -- EDGE
 hl.window_rule({
     name  = "edge-tile",

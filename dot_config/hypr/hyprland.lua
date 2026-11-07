@@ -75,10 +75,7 @@ hl.config({
         touchpad = {
             natural_scroll = true,
         },
-    },
-    gestures = {
-        -- workspace_swipe = false,
-    },
+    }
 })
 
 -- ##################
@@ -104,7 +101,11 @@ hl.animation({ leaf = "workspacesIn", enabled = 1, speed = 1.2, bezier = "fast",
 hl.animation({ leaf = "workspacesOut", enabled = 1, speed = 1.2, bezier = "fast", style = "fade" })
 hl.animation({ leaf = "border", enabled = 1, speed = 4, bezier = "smooth" })
 
-
+hl.gesture({
+    fingers = 3,
+    direction = "horizontal",
+    action = "workspace",
+})
 
 --#############################
 --## WINDOWS AND WORKSPACES ###

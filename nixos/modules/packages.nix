@@ -1,4 +1,4 @@
-{ config, pkgs, nixpkgs-unstable, tg-ws-proxy, omniroute, ... }:
+{ config, pkgs, nixpkgs-unstable, tg-ws-proxy, ... }:
 
 let
   unstable = import nixpkgs-unstable {
@@ -11,7 +11,7 @@ in
     wget
     git
     git-lfs
-    # vscode
+    vscode
     python313
     obsidian
     waybar
@@ -62,6 +62,10 @@ in
     imv
     openssl
     vicinae
+    kubectl
+    minikube
+    kubernetes-helm
+    firefox
   ] ++[
     unstable.protobuf
     unstable.protoc-gen-go
@@ -70,7 +74,7 @@ in
     unstable.goose
     unstable.golangci-lint
     unstable.telegram-desktop
-    unstable.go_1_26
+    unstable.go_1_27
     unstable.opencode
     unstable.microsoft-edge
     unstable.zed-editor
