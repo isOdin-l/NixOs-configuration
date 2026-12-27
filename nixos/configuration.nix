@@ -13,6 +13,7 @@
 
       ./modules/apps/dunst.nix
       ./modules/apps/tripgo.nix
+      ./modules/apps/sota-vpn/sota-module.nix
 
       ./modules/systemd/tg-ws-proxy.nix
       ./modules/systemd/zapret.nix
@@ -26,7 +27,9 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   virtualisation = {
-    docker.enable = true;
+    docker = {
+      enable = true;
+    };
     libvirtd = {
       onBoot = "ignore";
       onShutdown = "shutdown";
@@ -93,7 +96,7 @@
   # USER ACCOUNT
   users.users.isodin = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "audio" "video" "plugdev" "input" "docker" "libvirtd" ];
+    extraGroups = [ "wheel" "networkmanager" "audio" "video" "plugdev" "input" "docker" "libvirtd" "sota-connect" ];
     hashedPassword = "$6$CmZnTbDq5n2soVZN$.9YqV3Vj9QfQVOPqHmeyog5ZZmYKVO5P/1Z1lslo8tslK2vaN8MeBX7EJyIPVrBNLDd17gzBwc5.WFNi1jRig1";
     shell = pkgs.zsh;
   };
@@ -118,6 +121,13 @@
     useDHCP = false;
     networkmanager.enable = true;
   };
+
+    programs.localsend = {
+      enable = true;
+      openFirewall = true;
+    };
+
+  services.sota-connect.enable = true;
 
   system.stateVersion = "25.05";
 }

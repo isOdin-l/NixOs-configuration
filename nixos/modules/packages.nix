@@ -5,13 +5,13 @@ let
     system = pkgs.system;
     config.allowUnfree = true;
   };
+  t3code = pkgs.callPackage ./apps/T3code/t3code.nix { };
 in
 {
   environment.systemPackages = with pkgs; [
     wget
     git
     git-lfs
-    vscode
     python313
     obsidian
     waybar
@@ -66,6 +66,10 @@ in
     minikube
     kubernetes-helm
     firefox
+    steam-run
+    flutter
+    nodejs_22
+    t3code
   ] ++[
     unstable.protobuf
     unstable.protoc-gen-go
